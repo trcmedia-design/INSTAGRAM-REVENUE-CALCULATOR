@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instagram Revenue Leakage Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background: #f4f7fb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+        .calculator {
+            background: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            width: 400px;
+        }
+        .calculator h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            outline: none;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f1f1f1;
+            border-radius: 8px;
+            font-weight: bold;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h2><i class="fa-brands fa-instagram"></i> Revenue Leakage Calculator</h2>
+        <div class="input-group">
+            <label for="followers">Number of Followers</label>
+            <input type="number" id="followers" placeholder="Enter followers">
+        </div>
+        <div class="input-group">
+            <label for="conversion">Conversion Rate (%)</label>
+            <input type="number" id="conversion" placeholder="Enter conversion rate">
+        </div>
+        <div class="input-group">
+            <label for="value">Average Order Value (Ksh)</label>
+            <input type="number" id="value" placeholder="Enter order value">
+        </div>
+        <button onclick="calculateLeakage()">Calculate Revenue Leakage</button>
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        function calculateLeakage() {
+            const followers = document.getElementById('followers').value;
+            const conversion = document.getElementById('conversion').value;
+            const value = document.getElementById('value').value;
+
+            if (!followers || !conversion || !value) {
+                document.getElementById('result').innerHTML = "⚠️ Please fill in all fields.";
+                return;
+            }
+
+            const potentialRevenue = (followers * (conversion / 100)) * value;
+            const leakage = potentialRevenue * 0.3; // Assuming 30% leakage
+
+            document.getElementById('result').innerHTML = 
+                "💰 Potential Revenue: Ksh " + potentialRevenue.toLocaleString() + "<br>" +
+                "📉 Estimated Leakage: Ksh " + leakage.toLocaleString();
+        }
+    </script>
+</body>
+</html>
